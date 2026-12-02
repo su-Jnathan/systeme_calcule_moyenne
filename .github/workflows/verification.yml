@@ -1,0 +1,46 @@
+name: Verification du code
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  php:
+    name: Syntaxe PHP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+      - name: Verifier les fichiers .php
+        run: find . -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -r -n1 php -l
+
+  javascript:
+    name: Syntaxe JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verifier les fichiers .js
+        run: find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -r -n1 node --check
+
+  html:
+    name: Validation HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verifier les fichiers .html
+        run: |
+          if find . -name "*.html" -not -path "./node_modules/*" | grep -q .; then
+            npx --yes htmlhint "**/*.html"
+          else
+            echo "Aucun fichier HTML."
+          fi
