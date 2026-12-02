@@ -142,3 +142,39 @@ function blocMatiere(string $index, array $m): string
             </div>
         </section>
     <?php endif; ?>
+<form method="post" action="index.php#resultat" class="carte" id="formulaire">
+        <h2>Informations de l'élève</h2>
+        <div class="identite">
+            <label class="champ">
+                <span>Nom</span>
+                <input type="text" name="nom" value="<?= e($nom) ?>" placeholder="Ex : Dupont" maxlength="50" required>
+            </label>
+            <label class="champ">
+                <span>Prénom</span>
+                <input type="text" name="prenom" value="<?= e($prenom) ?>" placeholder="Ex : Marie" maxlength="50" required>
+            </label>
+        </div>
+
+        <h2>Matières</h2>
+        <div id="liste-matieres">
+            <?php foreach (array_values($matieres) as $i => $m): ?>
+                <?= blocMatiere((string) $i, $m) ?>
+            <?php endforeach; ?>
+        </div>
+
+        <button type="button" class="btn btn-secondaire" id="ajouter-matiere">+ Ajouter une matière</button>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-principal">Calculer ma moyenne</button>
+        </div>
+    </form>
+</main>
+
+<!-- Modèle d'une matière vide, cloné par le JavaScript -->
+<template id="modele-matiere">
+    <?= blocMatiere('__INDEX__', ['nom' => '', 'coef' => '', 'notes' => ['']]) ?>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
