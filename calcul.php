@@ -123,6 +123,7 @@ function traiterFormulaire(array $post): array
 
     return [calculerResultat($calculees), [], $nom, $prenom, $saisies];
 }
+
 function calculerResultat(array $matieres): array
 {
     $lignes      = [];
@@ -150,16 +151,16 @@ function calculerResultat(array $matieres): array
 
     if ($generale < SEUIL_REUSSITE) {
         $niveau  = 'encouragement';
-        $titre   = 'Ne lâche rien ! ';
+        $titre   = 'Ne lâche rien !';
         $message = 'Ta moyenne est en dessous de 10, mais rien n\'est perdu. Repère les matières où tu peux progresser, '
                  . 'organise tes révisions et n\'hésite pas à demander de l\'aide : chaque effort compte !';
     } elseif ($generale <= SEUIL_EXCELLENCE) {
         $niveau  = 'felicitations';
-        $titre   = 'Félicitations ! ';
+        $titre   = 'Félicitations !';
         $message = 'Tu as la moyenne, bravo pour ton travail ! Continue sur cette lancée pour aller encore plus loin.';
     } else {
         $niveau  = 'excellence';
-        $titre   = 'Excellent travail ! ';
+        $titre   = 'Excellent travail !';
         $message = 'Plus de 15 de moyenne, c\'est remarquable ! Tes efforts paient, félicitations !';
     }
 
