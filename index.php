@@ -79,3 +79,66 @@ function blocMatiere(string $index, array $m): string
             </ul>
         </div>
     <?php endif; ?>
+<?php if ($resultat !== null): ?>
+        <section class="carte resultat resultat-<?= e($resultat['niveau']) ?>" id="resultat"
+                 data-confetti="<?= $resultat['confetti'] ? '1' : '0' ?>">
+            <h2>Bulletin de <?= e($prenom) ?> <?= e(mb_strtoupper($nom)) ?></h2>
+
+            <div class="tableau-defilant">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Matière</th>
+                        <th>Notes</th>
+                        <th class="num">Coef.</th>
+                        <th class="num">Moyenne</th>
+                        <th class="num">Points</th>
+                        <th>Appréciation</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($resultat['matieres'] as $ligne): ?>
+                        <tr>
+                            <td><?= e($ligne['nom']) ?></td>
+                            <td class="liste-notes"><?= e(implode(' · ', array_map(
+                                    fn (float $n) => rtrim(rtrim(number_format($n, 2, ',', ''), '0'), ','),
+                                    $ligne['notes']
+                                ))) ?></td>
+                            <td class="num"><?= e(rtrim(rtrim(number_format($ligne['coef'], 2, ',', ''), '0'), ',')) ?></td>
+                            <td class="num <?= $ligne['moyenne'] < SEUIL_REUSSITE ? 'rouge' : 'vert' ?>">
+                                <?= e(formaterNote($ligne['moyenne'])) ?>
+                            </td>
+                            <td class="num"><?= e(formaterNote($ligne['points'])) ?></td>
+                            <td><?= e($ligne['appreciation']) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <th colspan="2">Total</th>
+                        <th class="num"><?= e(rtrim(rtrim(number_format($resultat['sommeCoefs'], 2, ',', ''), '0'), ',')) ?></th>
+                        <th></th>
+                        <th class="num"><?= e(formaterNote($resultat['sommePoints'])) ?></th>
+                        <th></th>
+                    </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="moyenne-generale">
+                <span>Moyenne générale annuelle</span>
+                <strong><?= e(formaterNote($resultat['generale'])) ?> <small>/ 20</small></strong>
+                <em><?= e($resultat['appreciation']) ?></em>
+            </div>
+
+            <div class="message">
+                <h3><?= e($resultat['titre']) ?></h3>
+                <p><?= e($resultat['message']) ?></p>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn btn-secondaire" onclick="window.print()">🖨️ Imprimer</button>
+                <a class="btn btn-secondaire" href="index.php">↺ Nouveau calcul</a>
+            </div>
+        </section>
+    <?php endif; ?>
