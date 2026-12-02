@@ -259,3 +259,4 @@ td.rouge { color: var(--rouge); font-weight: 700; }
     body { background: #fff; }
     #formulaire, .actions, .titre-page p, #confetti { display: none !important; }
     .carte { box-shadow: none; padding: 0; }
+}
