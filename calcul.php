@@ -123,3 +123,55 @@ function traiterFormulaire(array $post): array
 
     return [calculerResultat($calculees), [], $nom, $prenom, $saisies];
 }
+function calculerResultat(array $matieres): array
+{
+    $lignes      = [];
+    $sommePoints = 0.0;
+    $sommeCoefs  = 0.0;
+
+    foreach ($matieres as $m) {
+        $moyenne = array_sum($m['notes']) / count($m['notes']);
+        $points  = $moyenne * $m['coef'];
+
+        $sommePoints += $points;
+        $sommeCoefs  += $m['coef'];
+
+        $lignes[] = [
+            'nom'          => $m['nom'],
+            'coef'         => $m['coef'],
+            'notes'        => $m['notes'],
+            'moyenne'      => $moyenne,
+            'points'       => $points,
+            'appreciation' => appreciation($moyenne),
+        ];
+    }
+
+    $generale = $sommePoints / $sommeCoefs;
+
+    if ($generale < SEUIL_REUSSITE) {
+        $niveau  = 'encouragement';
+        $titre   = 'Ne lâche rien ! ';
+        $message = 'Ta moyenne est en dessous de 10, mais rien n\'est perdu. Repère les matières où tu peux progresser, '
+                 . 'organise tes révisions et n\'hésite pas à demander de l\'aide : chaque effort compte !';
+    } elseif ($generale <= SEUIL_EXCELLENCE) {
+        $niveau  = 'felicitations';
+        $titre   = 'Félicitations ! ';
+        $message = 'Tu as la moyenne, bravo pour ton travail ! Continue sur cette lancée pour aller encore plus loin.';
+    } else {
+        $niveau  = 'excellence';
+        $titre   = 'Excellent travail ! ';
+        $message = 'Plus de 15 de moyenne, c\'est remarquable ! Tes efforts paient, félicitations !';
+    }
+
+    return [
+        'matieres'     => $lignes,
+        'generale'     => $generale,
+        'sommeCoefs'   => $sommeCoefs,
+        'sommePoints'  => $sommePoints,
+        'appreciation' => appreciation($generale),
+        'niveau'       => $niveau,
+        'titre'        => $titre,
+        'message'      => $message,
+        'confetti'     => $generale >= SEUIL_REUSSITE,
+    ];
+}
