@@ -1,0 +1,59 @@
+:root {
+    --fond: #f1f4fa;
+    --carte: #ffffff;
+    --texte: #1f2937;
+    --texte-doux: #6b7280;
+    --bordure: #dfe3ec;
+    --principal: #4f46e5;
+    --principal-fonce: #4338ca;
+    --vert: #15803d;
+    --vert-fond: #ecfdf3;
+    --orange: #b45309;
+    --orange-fond: #fff7ed;
+    --or: #a16207;
+    --or-fond: #fefce8;
+    --rouge: #b91c1c;
+    --rouge-fond: #fef2f2;
+    --rayon: 14px;
+    --ombre: 0 10px 30px rgba(31, 41, 55, .08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texte);
+    background: linear-gradient(160deg, #eef2ff 0%, var(--fond) 45%, #f0fdf4 100%) fixed;
+    line-height: 1.5;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.conteneur {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+}
+
+.titre-page { text-align: center; margin-bottom: 28px; }
+.titre-page h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.titre-page p { margin: 0 auto; max-width: 620px; color: var(--texte-doux); }
+
+.carte {
+    background: var(--carte);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+h2 { font-size: 1.15rem; margin: 0 0 16px; }
+form h2 + * { margin-bottom: 24px; }
