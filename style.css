@@ -188,4 +188,75 @@ input:focus {
     justify-content: flex-end;
     flex-wrap: wrap;
     margin-top: 24px;
+}/* ---------- Alertes ---------- */
+.alerte { border-radius: var(--rayon); padding: 16px 20px; margin-bottom: 24px; }
+.alerte ul { margin: 8px 0 0; padding-left: 20px; }
+.alerte-erreur { background: var(--rouge-fond); color: var(--rouge); border: 1px solid #fecaca; }
+
+/* ---------- Résultat ---------- */
+.resultat { border-top: 6px solid var(--principal); animation: apparition .4s ease-out; }
+.resultat-encouragement { border-top-color: var(--orange); }
+.resultat-felicitations { border-top-color: var(--vert); }
+.resultat-excellence    { border-top-color: #eab308; }
+
+.tableau-defilant { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--bordure); }
+thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texte-doux); }
+tfoot th { border-bottom: none; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.liste-notes { color: var(--texte-doux); }
+td.vert  { color: var(--vert);  font-weight: 700; }
+td.rouge { color: var(--rouge); font-weight: 700; }
+
+.moyenne-generale {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 24px 0 8px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+.moyenne-generale span { color: var(--texte-doux); font-weight: 600; }
+.moyenne-generale strong { font-size: 3rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.moyenne-generale small { font-size: 1.2rem; color: var(--texte-doux); }
+.moyenne-generale em { font-style: normal; font-weight: 600; }
+
+.resultat-encouragement .moyenne-generale strong { color: var(--orange); }
+.resultat-felicitations .moyenne-generale strong { color: var(--vert); }
+.resultat-excellence    .moyenne-generale strong { color: var(--or); }
+
+.message { border-radius: 12px; padding: 16px 20px; margin-top: 16px; }
+.message h3 { margin: 0 0 4px; }
+.message p  { margin: 0; }
+.resultat-encouragement .message { background: var(--orange-fond); color: var(--orange); }
+.resultat-felicitations .message { background: var(--vert-fond);   color: var(--vert); }
+.resultat-excellence    .message { background: var(--or-fond);     color: var(--or); }
+
+.resultat-felicitations .message,
+.resultat-excellence .message { animation: rebond .7s ease-out .2s both; }
+@keyframes rebond {
+    0%   { transform: scale(.85); opacity: 0; }
+    60%  { transform: scale(1.04); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+    .identite { grid-template-columns: 1fr; }
+    .matiere-entete { grid-template-columns: 1fr auto; }
+    .champ-nom { grid-column: 1 / -1; }
+    .carte { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Impression : seulement le bulletin ---------- */
+@media print {
+    body { background: #fff; }
+    #formulaire, .actions, .titre-page p, #confetti { display: none !important; }
+    .carte { box-shadow: none; padding: 0; }
 }
