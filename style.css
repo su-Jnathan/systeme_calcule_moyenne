@@ -57,3 +57,135 @@ body {
 
 h2 { font-size: 1.15rem; margin: 0 0 16px; }
 form h2 + * { margin-bottom: 24px; }
+/* ---------- Champs ---------- */
+.champ { display: flex; flex-direction: column; gap: 6px; }
+.champ span { font-size: .85rem; font-weight: 600; color: var(--texte-doux); }
+
+input {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    background: #fbfcfe;
+    width: 100%;
+    transition: border-color .15s, box-shadow .15s;
+}
+input:focus {
+    outline: none;
+    border-color: var(--principal);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, .18);
+}
+
+.identite {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* ---------- Matières ---------- */
+#liste-matieres { display: flex; flex-direction: column; gap: 14px; }
+
+.matiere {
+    border: 1px solid var(--bordure);
+    border-left: 4px solid var(--principal);
+    border-radius: 12px;
+    padding: 16px;
+    background: #fcfcff;
+}
+.matiere.apparition { animation: apparition .25s ease-out; }
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.matiere-entete {
+    display: grid;
+    grid-template-columns: 1fr 140px auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.notes { margin-top: 14px; }
+.notes-titre { display: block; font-size: .85rem; font-weight: 600; color: var(--texte-doux); margin-bottom: 6px; }
+.notes-liste { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.note {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+}
+.note input {
+    width: 84px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    padding: 8px 10px;
+}
+.note input:focus { box-shadow: none; background: #eef2ff; }
+
+.btn-supprimer-note {
+    border: none;
+    border-left: 1px solid var(--bordure);
+    background: #f8fafc;
+    color: var(--texte-doux);
+    width: 30px;
+    align-self: stretch;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+.btn-supprimer-note:hover { background: var(--rouge-fond); color: var(--rouge); }
+
+.btn-ajouter-note {
+    border: 1px dashed var(--principal);
+    background: transparent;
+    color: var(--principal);
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+.btn-ajouter-note:hover { background: #eef2ff; }
+
+.btn-icone {
+    border: 1px solid var(--bordure);
+    background: #fff;
+    color: var(--texte-doux);
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.btn-icone:hover { background: var(--rouge-fond); color: var(--rouge); border-color: #fecaca; }
+
+/* ---------- Boutons ---------- */
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background .15s, transform .1s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-principal { background: var(--principal); color: #fff; }
+.btn-principal:hover { background: var(--principal-fonce); }
+.btn-secondaire { background: #fff; color: var(--principal); border-color: #c7d2fe; }
+.btn-secondaire:hover { background: #eef2ff; }
+
+#ajouter-matiere { margin-top: 14px; }
+
+.actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
