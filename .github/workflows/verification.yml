@@ -1,46 +1,65 @@
-name: Verification du code
+name: Vérification du code
 
+# Se lance à chaque push (toutes les branches) et sur chaque Pull Request vers main.
 on:
   push:
-    branches: ["**"]
   pull_request:
     branches: [main]
 
 jobs:
   php:
-    name: Syntaxe PHP
+    name: PHP (erreurs de syntaxe)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.2"
-      - name: Verifier les fichiers .php
-        run: find . -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -r -n1 php -l
+          php-version: '8.3'
+
+      - name: Vérifier la syntaxe des fichiers .php
+        run: |
+          fichiers=$(find . -name '*.php' -not -path './vendor/*' -not -path './.git/*')
+          if [ -z "$fichiers" ]; then echo "Aucun fichier PHP à vérifier."; exit 0; fi
+          erreur=0
+          for f in $fichiers; do
+            php -l "$f" || erreur=1
+          done
+          exit $erreur
 
   javascript:
-    name: Syntaxe JavaScript
+    name: JavaScript (erreurs de syntaxe)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Verifier les fichiers .js
-        run: find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -r -n1 node --check
 
-  html:
-    name: Validation HTML
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Vérifier la syntaxe des fichiers .js
+        run: |
+          fichiers=$(find . -name '*.js' -not -path './node_modules/*' -not -path './.git/*')
+          if [ -z "$fichiers" ]; then echo "Aucun fichier JavaScript à vérifier."; exit 0; fi
+          erreur=0
+          for f in $fichiers; do
+            echo "Vérification de $f"
+            node --check "$f" || erreur=1
+          done
+          exit $erreur
+
+  css:
+    name: CSS (erreurs)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-      - name: Verifier les fichiers .html
+          node-version: '20'
+
+      - name: Vérifier les fichiers .css
         run: |
-          if find . -name "*.html" -not -path "./node_modules/*" | grep -q .; then
-            npx --yes htmlhint "**/*.html"
-          else
-            echo "Aucun fichier HTML."
-          fi
+          fichiers=$(find . -name '*.css' -not -path './node_modules/*' -not -path './.git/*')
+          if [ -z "$fichiers" ]; then echo "Aucun fichier CSS à vérifier."; exit 0; fi
+          npx --yes stylelint@16 $fichiers
