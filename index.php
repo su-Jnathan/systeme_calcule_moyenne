@@ -17,3 +17,41 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 if ($matieres === []) {
     $matieres = [['nom' => '', 'coef' => '', 'notes' => ['']]];
 }
+function blocMatiere(string $index, array $m): string
+{
+    $notes = $m['notes'] !== [] ? $m['notes'] : [''];
+    ob_start(); ?>
+    <div class="matiere" data-index="<?= e($index) ?>">
+        <div class="matiere-entete">
+            <label class="champ champ-nom">
+                <span>Matière</span>
+                <input type="text" name="matieres[<?= e($index) ?>][nom]" value="<?= e($m['nom']) ?>"
+                       placeholder="Ex : Mathématiques" maxlength="60" required>
+            </label>
+            <label class="champ champ-coef">
+                <span>Coefficient</span>
+                <input type="number" name="matieres[<?= e($index) ?>][coef]" value="<?= e($m['coef']) ?>"
+                       placeholder="Ex : 4" min="0.5" max="20" step="0.5" required>
+            </label>
+            <button type="button" class="btn-icone btn-supprimer-matiere" title="Supprimer la matière"
+                    aria-label="Supprimer la matière">✕</button>
+        </div>
+        <div class="notes">
+            <span class="notes-titre">Notes /20</span>
+            <div class="notes-liste">
+                <?php foreach ($notes as $note): ?>
+                    <div class="note">
+                        <input type="number" name="matieres[<?= e($index) ?>][notes][]" value="<?= e($note) ?>"
+                               placeholder="0 – 20" min="0" max="20" step="0.01" required>
+                        <button type="button" class="btn-supprimer-note" title="Supprimer la note"
+                                aria-label="Supprimer la note">−</button>
+                    </div>
+                <?php endforeach; ?>
+                <button type="button" class="btn-ajouter-note">+ Note</button>
+            </div>
+        </div>
+    </div>
+    <?php
+    return (string) ob_get_clean();
+}
+?>
