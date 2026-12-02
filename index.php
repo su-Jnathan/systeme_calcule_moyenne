@@ -55,3 +55,27 @@ function blocMatiere(string $index, array $m): string
     return (string) ob_get_clean();
 }
 ?>
+   <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcul de moyenne annuelle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main class="conteneur">
+    <header class="titre-page">
+        <h1> Calcul de moyenne annuelle</h1>
+        <p>Saisissez vos matières, leurs coefficients et vos notes : le système calcule la moyenne de chaque matière et votre moyenne générale.</p>
+    </header>
+
+    <?php if ($erreurs !== []): ?>
+        <div class="alerte alerte-erreur" role="alert">
+            <strong>Le formulaire contient des erreurs :</strong>
+            <ul>
+                <?php foreach ($erreurs as $erreur): ?>
+                    <li><?= e($erreur) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
