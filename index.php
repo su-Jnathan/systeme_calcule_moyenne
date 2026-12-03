@@ -31,7 +31,7 @@ function blocMatiere(string $index, array $m): string
             <label class="champ champ-coef">
                 <span>Coefficient</span>
                 <input type="number" name="matieres[<?= e($index) ?>][coef]" value="<?= e($m['coef']) ?>"
-                       placeholder="Ex : 4" min="0.5" max="20" step="0.5" required>
+                       placeholder="Ex : 4" min="0.5" max="<?= COEF_MAX ?>" step="0.5" required>
             </label>
             <button type="button" class="btn-icone btn-supprimer-matiere" title="Supprimer la matière"
                     aria-label="Supprimer la matière">✕</button>

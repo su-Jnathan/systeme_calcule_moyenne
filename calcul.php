@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 const SEUIL_REUSSITE   = 10.0;
 const SEUIL_EXCELLENCE = 15.0;
+const COEF_MAX         = 10;
 
 function e($valeur): string
 {
@@ -91,8 +92,8 @@ function traiterFormulaire(array $post): array
         }
 
         $coef = lireNombre($coefTexte);
-        if ($coef === null || $coef <= 0 || $coef > 20) {
-            $erreurs[] = "Matière $libelle : le coefficient doit être un nombre compris entre 0 (exclu) et 20.";
+        if ($coef === null || $coef <= 0 || $coef > COEF_MAX) {
+            $erreurs[] = "Matière $libelle : le coefficient doit être un nombre compris entre 0 (exclu) et " . COEF_MAX . '.';
         }
 
         if ($notesTextes === []) {
